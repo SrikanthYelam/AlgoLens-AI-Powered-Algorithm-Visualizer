@@ -343,7 +343,7 @@ public static class AlgorithmEndpoints
             judge: new JudgeConfig<int[]>(
                 prices => new Dictionary<string, object?> { ["prices"] = prices },
                 "Solve((int[])Args[\"prices\"])",
-                steps => ((BestTimeToBuyAndSellStockIIState)steps[^1].State).Profit));
+                steps => ((BestTimeToBuyAndSellStockIIState)steps[^1].State).Answer));
 
         MapAlgorithm<ValidateBst, TraversalRequest, TreeNode?>(
             app,

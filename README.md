@@ -62,7 +62,7 @@ The UI is a dark-only theme following [`algolens-ui/DESIGN.md`](algolens-ui/DESI
 * Unique Binary Search Trees (1D dynamic programming over Catalan numbers)
 * Decode Ways (1D dynamic programming)
 * Meeting Rooms II (greedy min-heap sweep)
-* Best Time to Buy and Sell Stock II (greedy — sum every day-over-day price rise)
+* Best Time to Buy and Sell Stock II (two-state cash/hold DP)
 * Validate Binary Search Tree (recursive DFS with bounds propagation)
 * Kth Smallest Element in a BST (iterative inorder traversal)
 * Lowest Common Ancestor of a Binary Tree (recursive post-order search)

@@ -13,47 +13,49 @@ public class BestTimeToBuyAndSellStockIITests
         (BestTimeToBuyAndSellStockIIState)_algorithm.Run(prices)[^1].State;
 
     [Fact]
-    public void Run_LeetCodeExample1_CollectsBothRises()
+    public void Run_LeetCodeExample1_ReturnsSevenWithFullTables()
     {
         var state = Final([7, 1, 5, 3, 6, 4]);
 
-        state.Profit.Should().Be(7);
-        state.Gains.Should().BeEquivalentTo(new[] { new[] { 1, 2 }, new[] { 3, 4 } }, o => o.WithStrictOrdering());
+        state.Answer.Should().Be(7);
+        state.Cash.Should().Equal(0, 0, 4, 4, 7, 7);
+        state.Hold.Should().Equal(-7, -1, -1, 1, 1, 3);
     }
 
     [Fact]
-    public void Run_SteadyRise_EqualsOneLongTrade()
+    public void Run_SteadyRise_ReturnsFour()
     {
-        // Four separate +1 gains add up to the single buy-at-1, sell-at-5 trade.
-        var state = Final([1, 2, 3, 4, 5]);
-
-        state.Profit.Should().Be(4);
-        state.Gains.Should().HaveCount(4);
+        Final([1, 2, 3, 4, 5]).Answer.Should().Be(4);
     }
 
     [Fact]
     public void Run_SteadyFall_ReturnsZero()
     {
-        var state = Final([7, 6, 4, 3, 1]);
-
-        state.Profit.Should().Be(0);
-        state.Gains.Should().BeEmpty();
+        Final([7, 6, 4, 3, 1]).Answer.Should().Be(0);
     }
 
     [Fact]
-    public void Run_FlatPrices_ReturnsZero()
+    public void Run_SingleDay_ReturnsZero()
     {
-        Final([3, 3, 3]).Profit.Should().Be(0);
+        Final([5]).Answer.Should().Be(0);
     }
 
-    [Theory]
-    [InlineData(new int[0])]
-    [InlineData(new[] { 5 })]
-    public void Run_FewerThanTwoDays_ReturnsSingleStepWithZero(int[] prices)
+    [Fact]
+    public void Run_AnswerStaysNullUntilTheFinalStep()
     {
-        var steps = _algorithm.Run(prices);
+        var steps = _algorithm.Run([7, 1, 5, 3, 6, 4]);
+
+        steps.Take(steps.Count - 1)
+            .Select(s => ((BestTimeToBuyAndSellStockIIState)s.State).Answer)
+            .Should().OnlyContain(a => a == null);
+    }
+
+    [Fact]
+    public void Run_EmptyInput_ReturnsSingleStepWithZero()
+    {
+        var steps = _algorithm.Run([]);
 
         steps.Should().HaveCount(1);
-        ((BestTimeToBuyAndSellStockIIState)steps[0].State).Profit.Should().Be(0);
+        ((BestTimeToBuyAndSellStockIIState)steps[0].State).Answer.Should().Be(0);
     }
 }
