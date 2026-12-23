@@ -65,6 +65,8 @@ import { DecodeWaysInputForm } from './decodeWays/DecodeWaysInputForm';
 import { DecodeWaysStateView } from './decodeWays/DecodeWaysStateView';
 import { MeetingRoomsInputForm } from './meetingRoomsII/MeetingRoomsInputForm';
 import { MeetingRoomsStateView } from './meetingRoomsII/MeetingRoomsStateView';
+import { BestTimeToBuyAndSellStockIIInputForm } from './bestTimeToBuyAndSellStockII/BestTimeToBuyAndSellStockIIInputForm';
+import { BestTimeToBuyAndSellStockIIStateView } from './bestTimeToBuyAndSellStockII/BestTimeToBuyAndSellStockIIStateView';
 import { ValidateBstStateView } from './validateBst/ValidateBstStateView';
 import { KthSmallestInputForm } from './kthSmallestInBst/KthSmallestInputForm';
 import { KthSmallestStateView } from './kthSmallestInBst/KthSmallestStateView';
@@ -1020,6 +1022,31 @@ export const algorithms: AlgorithmDefinition[] = [
     judgeSignature: 'public static int Solve(string s)',
     InputForm: DecodeWaysInputForm,
     StateView: DecodeWaysStateView,
+  },
+  {
+    id: 'best-time-to-buy-and-sell-stock-ii',
+    name: 'Best Time to Buy and Sell Stock II',
+    description: 'Maximize profit from unlimited buy/sell transactions (holding at most one share at a time) with a two-state DP: the best profit each day while holding no share, and while holding one.',
+    category: 'Dynamic Programming',
+    pattern: 'DP — State Machine (Cash / Hold)',
+    timeComplexity: 'O(n)',
+    spaceComplexity: 'O(n)',
+    complexityNotes: 'Each of the n days fills two cells, each from the previous day\'s two cells. Only day i-1 is ever read, so the table can be rolled into two variables for O(1) space; it is kept whole here so every day is visible.',
+    hints: [
+      'At the end of any day you are in one of two situations: holding a share, or not. Track the best profit for each.',
+      'Not holding today means you either rested (not holding yesterday) or sold today (holding yesterday, plus today\'s price).',
+      'Holding today means you either kept yesterday\'s share or bought today (not holding yesterday, minus today\'s price).',
+      'Start with cash = 0 and hold = -prices[0]; the answer is the final cash, since ending with an unsold share never helps.',
+    ],
+    relatedProblems: [
+      { name: 'Best Time to Buy and Sell Stock', note: 'Only one transaction allowed — the buy can only come from a profit of 0, never from earlier cash.' },
+      { name: 'Best Time to Buy and Sell Stock with Transaction Fee', note: 'The same cash/hold DP, subtracting the fee on each sell.' },
+      { name: 'Best Time to Buy and Sell Stock with Cooldown', note: 'Adds a third "just sold" state so a buy must wait a day after a sell.' },
+      { name: 'Best Time to Buy and Sell Stock III', note: 'At most two transactions — one cash/hold pair per allowed transaction.' },
+    ],
+    judgeSignature: 'public static int Solve(int[] prices)',
+    InputForm: BestTimeToBuyAndSellStockIIInputForm,
+    StateView: BestTimeToBuyAndSellStockIIStateView,
   },
   {
     id: 'meeting-rooms-ii',
