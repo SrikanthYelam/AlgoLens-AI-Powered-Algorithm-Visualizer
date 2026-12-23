@@ -65,6 +65,8 @@ import { DecodeWaysInputForm } from './decodeWays/DecodeWaysInputForm';
 import { DecodeWaysStateView } from './decodeWays/DecodeWaysStateView';
 import { MeetingRoomsInputForm } from './meetingRoomsII/MeetingRoomsInputForm';
 import { MeetingRoomsStateView } from './meetingRoomsII/MeetingRoomsStateView';
+import { BestTimeToBuyAndSellStockIIInputForm } from './bestTimeToBuyAndSellStockII/BestTimeToBuyAndSellStockIIInputForm';
+import { BestTimeToBuyAndSellStockIIStateView } from './bestTimeToBuyAndSellStockII/BestTimeToBuyAndSellStockIIStateView';
 import { ValidateBstStateView } from './validateBst/ValidateBstStateView';
 import { KthSmallestInputForm } from './kthSmallestInBst/KthSmallestInputForm';
 import { KthSmallestStateView } from './kthSmallestInBst/KthSmallestStateView';
@@ -1045,6 +1047,30 @@ export const algorithms: AlgorithmDefinition[] = [
     judgeSignature: 'public static int Solve(int[][] intervals)',
     InputForm: MeetingRoomsInputForm,
     StateView: MeetingRoomsStateView,
+  },
+  {
+    id: 'best-time-to-buy-and-sell-stock-ii',
+    name: 'Best Time to Buy and Sell Stock II',
+    description: 'Maximize profit from unlimited buy/sell transactions (holding at most one share at a time) by greedily collecting every day-over-day price rise.',
+    category: 'Heaps & Greedy',
+    pattern: 'Greedy (Collect Every Rise)',
+    timeComplexity: 'O(n)',
+    spaceComplexity: 'O(1)',
+    complexityNotes: 'One pass over the n prices, comparing each day with the day before. Only a running profit is kept; the list of rises taken exists purely for the visualization.',
+    hints: [
+      'You may trade as many times as you like — so is there ever a reason to hold through a price drop?',
+      'A trade from day a to day b earns prices[b] - prices[a], which equals the sum of every day-over-day change between them.',
+      'So any multi-day trade can be split into one-day trades with the same total — and those one-day trades let you skip the days that fall.',
+      'Add up prices[i] - prices[i-1] for every i where it is positive; that sum is the answer.',
+    ],
+    relatedProblems: [
+      { name: 'Best Time to Buy and Sell Stock', note: 'Only one transaction allowed — track the minimum price so far instead of summing rises.' },
+      { name: 'Best Time to Buy and Sell Stock with Transaction Fee', note: 'A fee per trade breaks the "split every rise" trick; needs a hold/cash DP instead.' },
+      { name: 'Best Time to Buy and Sell Stock with Cooldown', note: 'A mandatory rest day after selling also needs a small state-machine DP.' },
+    ],
+    judgeSignature: 'public static int Solve(int[] prices)',
+    InputForm: BestTimeToBuyAndSellStockIIInputForm,
+    StateView: BestTimeToBuyAndSellStockIIStateView,
   },
   {
     id: 'validate-binary-search-tree',
