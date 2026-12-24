@@ -250,6 +250,11 @@ export const examples: Record<string, AlgorithmExample[]> = {
     { label: 'Steady rise — profit 4', input: { prices: [1, 2, 3, 4, 5] } },
     { label: 'Steady fall — profit 0', input: { prices: [7, 6, 4, 3, 1] } },
   ],
+  'best-time-to-buy-and-sell-stock-iii': [
+    { label: 'LeetCode example — profit 6', input: { prices: [3, 3, 5, 0, 0, 3, 1, 4] } },
+    { label: 'Two trades beat one — profit 13', input: { prices: [1, 2, 4, 2, 5, 7, 2, 4, 9, 0] } },
+    { label: 'Steady fall — profit 0', input: { prices: [7, 6, 4, 3, 1] } },
+  ],
   'validate-binary-search-tree': [
     { label: 'Valid BST', input: { values: [2, 1, 3] } },
     { label: 'Invalid — deep violation', input: { values: [5, 1, 4, null, null, 3, 6] } },

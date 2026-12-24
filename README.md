@@ -63,6 +63,7 @@ The UI is a dark-only theme following [`algolens-ui/DESIGN.md`](algolens-ui/DESI
 * Decode Ways (1D dynamic programming)
 * Meeting Rooms II (greedy min-heap sweep)
 * Best Time to Buy and Sell Stock II (two-state cash/hold DP)
+* Best Time to Buy and Sell Stock III (at most two trades — buy1/sell1/buy2/sell2 DP)
 * Validate Binary Search Tree (recursive DFS with bounds propagation)
 * Kth Smallest Element in a BST (iterative inorder traversal)
 * Lowest Common Ancestor of a Binary Tree (recursive post-order search)
@@ -192,7 +193,7 @@ Evolve AlgoLens into an AI-powered interview preparation platform that can:
 * Real sandboxing for user-submitted code in "Try Your Own Solution" (currently in-process Roslyn scripting with a soft timeout — a tight infinite loop still consumes a thread until process restart, and there's no process/container isolation or resource limits — not safe beyond local, trusted use; needs a separate killable process or a container with CPU/memory limits before any public deployment)
 * CI/CD pipeline (GitHub Actions) — not yet set up
 * Deployment/hosting for both the API and the frontend
-* Additional algorithms beyond the current 55
+* Additional algorithms beyond the current 56
 * Visual/UX polish and richer step animations
 * The user-submitted-code analysis and interactive-tutor features from the long-term vision above
 
