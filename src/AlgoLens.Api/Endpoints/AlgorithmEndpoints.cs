@@ -345,6 +345,15 @@ public static class AlgorithmEndpoints
                 "Solve((int[])Args[\"prices\"])",
                 steps => ((BestTimeToBuyAndSellStockIIState)steps[^1].State).Answer));
 
+        MapAlgorithm<BestTimeToBuyAndSellStockIII, BestTimeToBuyAndSellStockIIRequest, int[]>(
+            app,
+            "/api/algorithms/best-time-to-buy-and-sell-stock-iii",
+            request => request.Prices.ToArray(),
+            judge: new JudgeConfig<int[]>(
+                prices => new Dictionary<string, object?> { ["prices"] = prices },
+                "Solve((int[])Args[\"prices\"])",
+                steps => ((BestTimeToBuyAndSellStockIIIState)steps[^1].State).Answer));
+
         MapAlgorithm<ValidateBst, TraversalRequest, TreeNode?>(
             app,
             "/api/algorithms/validate-binary-search-tree",

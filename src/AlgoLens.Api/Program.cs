@@ -89,6 +89,7 @@ builder.Services.AddScoped<UniqueBinarySearchTrees>();
 builder.Services.AddScoped<DecodeWays>();
 builder.Services.AddScoped<MeetingRoomsII>();
 builder.Services.AddScoped<BestTimeToBuyAndSellStockII>();
+builder.Services.AddScoped<BestTimeToBuyAndSellStockIII>();
 builder.Services.AddScoped<ValidateBst>();
 builder.Services.AddScoped<KthSmallestInBst>();
 builder.Services.AddScoped<LowestCommonAncestor>();

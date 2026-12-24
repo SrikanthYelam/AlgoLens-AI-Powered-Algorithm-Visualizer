@@ -67,6 +67,7 @@ import { MeetingRoomsInputForm } from './meetingRoomsII/MeetingRoomsInputForm';
 import { MeetingRoomsStateView } from './meetingRoomsII/MeetingRoomsStateView';
 import { BestTimeToBuyAndSellStockIIInputForm } from './bestTimeToBuyAndSellStockII/BestTimeToBuyAndSellStockIIInputForm';
 import { BestTimeToBuyAndSellStockIIStateView } from './bestTimeToBuyAndSellStockII/BestTimeToBuyAndSellStockIIStateView';
+import { BestTimeToBuyAndSellStockIIIStateView } from './bestTimeToBuyAndSellStockIII/BestTimeToBuyAndSellStockIIIStateView';
 import { ValidateBstStateView } from './validateBst/ValidateBstStateView';
 import { KthSmallestInputForm } from './kthSmallestInBst/KthSmallestInputForm';
 import { KthSmallestStateView } from './kthSmallestInBst/KthSmallestStateView';
@@ -1047,6 +1048,31 @@ export const algorithms: AlgorithmDefinition[] = [
     judgeSignature: 'public static int Solve(int[] prices)',
     InputForm: BestTimeToBuyAndSellStockIIInputForm,
     StateView: BestTimeToBuyAndSellStockIIStateView,
+  },
+  {
+    id: 'best-time-to-buy-and-sell-stock-iii',
+    name: 'Best Time to Buy and Sell Stock III',
+    description: 'Maximize profit with at most two buy/sell transactions, tracking four running DP values — buy1, sell1, buy2, sell2 — one per stage of the two trades.',
+    category: 'Dynamic Programming',
+    pattern: 'DP — State Machine (buy1 / sell1 / buy2 / sell2)',
+    timeComplexity: 'O(n)',
+    spaceComplexity: 'O(1)',
+    complexityNotes: 'One pass over the n prices, updating four numbers per day from the previous values. The per-day history the table shows exists only for the visualization; the algorithm itself keeps just the four running values.',
+    hints: [
+      'Two trades means four actions in a fixed order: buy, sell, buy, sell. Track the best balance after each one.',
+      'buy1 is the best balance after the first buy: keep it, or buy today (-price).',
+      'sell1 builds on buy1, buy2 builds on sell1 (the first trade\'s profit funds the second buy), and sell2 builds on buy2. Each either keeps its old value or acts today.',
+      'Start with buy1 = buy2 = -prices[0] and sell1 = sell2 = 0. sell2 at the end is the answer, and it already covers using only one trade or none.',
+    ],
+    relatedProblems: [
+      { name: 'Best Time to Buy and Sell Stock II', note: 'Unlimited trades collapse the stages into just two states, cash and hold.' },
+      { name: 'Best Time to Buy and Sell Stock IV', note: 'Generalizes these four values to a buy[j]/sell[j] pair for each of k transactions.' },
+      { name: 'Best Time to Buy and Sell Stock', note: 'Only one trade: just buy1 and sell1.' },
+      { name: 'Best Time to Buy and Sell Stock with Cooldown', note: 'Another state machine, where the extra state is a rest day instead of a second trade.' },
+    ],
+    judgeSignature: 'public static int Solve(int[] prices)',
+    InputForm: BestTimeToBuyAndSellStockIIInputForm,
+    StateView: BestTimeToBuyAndSellStockIIIStateView,
   },
   {
     id: 'meeting-rooms-ii',
